@@ -1673,31 +1673,49 @@
                     </div>
                 </div>
                 <div class="mt-5 rounded-lg border border-[#E0DFDC] dark:border-[#38434F] bg-slate-100 dark:bg-slate-900 p-3 sm:p-5">
-                    <div class="mb-3 flex items-center justify-between gap-3">
+                    <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h3 class="text-lg font-bold text-slate-900 dark:text-white">Dokumentasi Umum</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">Kelompok foto dalam format flipbook</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Kelompok foto dalam format flipbook.</p>
                         </div>
+                        <span class="owner-only hidden no-print flex-wrap items-center gap-2">
+                            <button type="button" onclick="addDocumentationCategory()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-semibold">
+                                <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+                                Tambah kategori
+                            </button>
+                            <button type="button" onclick="document.getElementById('documentationPhotoInput').click()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-semibold">
+                                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                                Tambah foto
+                            </button>
+                            <button type="button" onclick="exportDocumentationPackage()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#0A66C2] text-[#0A66C2] dark:text-[#70B5F9] text-xs font-semibold">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                Ekspor untuk GitHub
+                            </button>
+                            <input id="documentationPhotoInput" type="file" accept="image/*" multiple class="hidden" onchange="handleDocumentationPhotoUpload(event)">
+                        </span>
                     </div>
-                    <div id="documentationCategoryTabs" class="mb-4 flex flex-wrap gap-2 no-print">
-                        <button type="button" onclick="openDocumentationCategory('desain-poster')" data-documentation-category="desain-poster" class="documentation-category-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0A66C2] text-white">Desain Poster <span class="opacity-80">(11)</span></button>
-                        <button type="button" onclick="openDocumentationCategory('makanan-minuman')" data-documentation-category="makanan-minuman" class="documentation-category-tab px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200">Makanan &amp; Minuman <span class="opacity-80">(23)</span></button>
-                        <button type="button" onclick="openDocumentationCategory('foto-bareng')" data-documentation-category="foto-bareng" class="documentation-category-tab px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200">Foto Bareng <span class="opacity-80">(9)</span></button>
-                        <button type="button" onclick="openDocumentationCategory('acara-dokumentasi')" data-documentation-category="acara-dokumentasi" class="documentation-category-tab px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200">Acara &amp; Dokumentasi <span class="opacity-80">(14)</span></button>
-                        <button type="button" onclick="openDocumentationCategory('lainnya')" data-documentation-category="lainnya" class="documentation-category-tab px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200">Lainnya <span class="opacity-80">(4)</span></button>
-                    </div>
+                    <div id="documentationCategoryTabs" class="mb-4 flex flex-wrap gap-2 no-print"></div>
                     <div class="relative flex items-center justify-center min-h-[300px] sm:min-h-[520px]">
                         <img id="documentationBookPage" src="./documentation-pages/desain-poster/desain-poster-001.jpg" alt="Desain Poster 1" class="documentation-page portfolio-page-turn">
+                        <p id="documentationEmptyState" class="hidden text-center text-sm text-slate-500 dark:text-slate-400">Semua foto di kategori ini disembunyikan.</p>
+                        <button id="documentationDeleteButton" type="button" onclick="hideCurrentDocumentationPage()" class="owner-only hidden absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-rose-600/95 hover:bg-rose-700 px-3 py-2 text-xs font-bold text-white shadow-lg transition no-print">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            Hapus foto
+                        </button>
                     </div>
                     <div class="mt-4 flex flex-wrap items-center justify-center gap-2 no-print">
                         <button id="documentationPrev" type="button" onclick="changeDocumentationPage(-1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:border-[#0A66C2] transition">
                             <i data-lucide="chevron-left" class="w-4 h-4"></i>
                             Sebelumnya
                         </button>
-                        <span id="documentationPageCounter" class="px-3 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200">1 / 12</span>
+                        <span id="documentationPageCounter" class="px-3 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200">1 / 11</span>
                         <button id="documentationNext" type="button" onclick="changeDocumentationPage(1)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-white text-sm font-semibold transition">
                             Berikutnya
                             <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                        <button id="documentationRestoreButton" type="button" onclick="restoreDocumentationCategory()" class="owner-only hidden inline-flex items-center gap-2 px-3 py-2 rounded-full border border-amber-400 bg-amber-50 text-amber-900 text-sm font-semibold hover:bg-amber-100 transition dark:bg-amber-900/30 dark:text-amber-200">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            Tampilkan kembali
                         </button>
                     </div>
                 </div>
@@ -1705,13 +1723,14 @@
             window.portfolioCurrentPage = 1;
             window.documentationCurrentPage = 1;
             window.documentationCategory = 'desain-poster';
-            window.documentationCategoryCounts = {
+            window.documentationBaseCategoryCounts = {
                 'desain-poster': 11,
                 'makanan-minuman': 23,
                 'foto-bareng': 9,
                 'acara-dokumentasi': 14,
                 'lainnya': 4
             };
+            window.documentationCategoryCounts = { ...window.documentationBaseCategoryCounts };
             window.documentationCategoryLabels = {
                 'desain-poster': 'Desain Poster',
                 'makanan-minuman': 'Makanan & Minuman',
@@ -1719,7 +1738,11 @@
                 'acara-dokumentasi': 'Acara & Dokumentasi',
                 'lainnya': 'Lainnya'
             };
+            window.documentationExtraPhotos = window.documentationExtraPhotos || [];
+            renderDocumentationCategories();
             window.portfolioSoundEnabled = true;
+            renderDocumentationPage();
+            loadDocumentationPhotosOnce();
             lucide.createIcons();
             if (isGlobalEditMode) applyEditableState();
         }
@@ -1915,32 +1938,342 @@
             if (window.portfolioSoundEnabled) playPortfolioPageSound();
         }
 
-        function changeDocumentationPage(delta) {
-            const category = window.documentationCategory || 'desain-poster';
-            const total = window.documentationCategoryCounts[category];
-            const next = Math.max(1, Math.min(total, window.documentationCurrentPage + delta));
-            if (next === window.documentationCurrentPage) return;
+        const hiddenDocumentationStorageKey = 'ariyanto-hidden-documentation-pages';
+        const customDocumentationCategoriesStorageKey = 'ariyanto-custom-documentation-categories';
+        const documentationPhotosDatabaseName = 'ariyanto-portfolio';
 
-            window.documentationCurrentPage = next;
-            const page = document.getElementById('documentationBookPage');
-            if (page) {
-                page.className = 'documentation-page portfolio-page-turn' + (delta < 0 ? ' portfolio-page-turn-back' : '');
-                page.src = `./documentation-pages/${category}/${category}-${String(next).padStart(3, '0')}.jpg`;
-                page.alt = `${window.documentationCategoryLabels[category]} ${next}`;
-                void page.offsetWidth;
+        function getCustomDocumentationCategories() {
+            const stored = localStorage.getItem(customDocumentationCategoriesStorageKey);
+            if (!stored) return [];
+            const categories = JSON.parse(stored);
+            if (!Array.isArray(categories) || categories.some(category =>
+                !category || typeof category.id !== 'string' || typeof category.label !== 'string'
+            )) {
+                throw new Error('Daftar kategori tambahan memiliki format yang tidak valid.');
+            }
+            return categories;
+        }
+
+        function openDocumentationPhotosDatabase() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(documentationPhotosDatabaseName, 1);
+                request.onupgradeneeded = () => {
+                    if (!request.result.objectStoreNames.contains('photos')) {
+                        request.result.createObjectStore('photos', { keyPath: 'id' });
+                    }
+                };
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error || new Error('Penyimpanan foto tidak dapat dibuka.'));
+            });
+        }
+
+        function loadDocumentationPhotosOnce() {
+            if (window.documentationPhotosLoadStarted) return;
+            window.documentationPhotosLoadStarted = true;
+            openDocumentationPhotosDatabase().then(database => new Promise((resolve, reject) => {
+                const request = database.transaction('photos', 'readonly').objectStore('photos').getAll();
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error || new Error('Foto tambahan tidak dapat dimuat.'));
+            })).then(photos => {
+                window.documentationExtraPhotos = photos.map(photo => ({
+                    ...photo,
+                    src: URL.createObjectURL(photo.blob)
+                }));
+                renderDocumentationCategories();
+                renderDocumentationPage();
+            }).catch(error => {
+                console.error('Gagal memuat foto dokumentasi tambahan.', error);
+                alert('Foto tambahan tidak dapat dimuat dari penyimpanan browser.');
+            });
+        }
+
+        function renderDocumentationCategories() {
+            const tabs = document.getElementById('documentationCategoryTabs');
+            if (!tabs) return;
+            const customCategories = getCustomDocumentationCategories();
+            const builtInCategories = Object.keys(window.documentationBaseCategoryCounts).map(id => ({
+                id,
+                label: window.documentationCategoryLabels[id]
+            }));
+            const categories = [...builtInCategories, ...customCategories];
+            window.documentationCategoryCounts = {};
+            window.documentationCategoryLabels = {};
+            tabs.replaceChildren();
+
+            categories.forEach(category => {
+                window.documentationCategoryLabels[category.id] = category.label;
+                const total = (window.documentationBaseCategoryCounts[category.id] || 0)
+                    + window.documentationExtraPhotos.filter(photo => photo.category === category.id).length;
+                window.documentationCategoryCounts[category.id] = total;
+
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.dataset.documentationCategory = category.id;
+                button.className = category.id === window.documentationCategory
+                    ? 'documentation-category-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0A66C2] text-white'
+                    : 'documentation-category-tab px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200';
+                button.addEventListener('click', () => openDocumentationCategory(category.id));
+                button.append(document.createTextNode(`${category.label} `));
+                const count = document.createElement('span');
+                count.dataset.documentationCount = category.id;
+                count.className = 'opacity-80';
+                count.textContent = `(${getVisibleDocumentationPages(category.id).length})`;
+                button.append(count);
+                tabs.append(button);
+            });
+        }
+
+        function addDocumentationCategory() {
+            if (!isOwnerMode) return;
+            const label = window.prompt('Nama kategori baru:')?.trim();
+            if (!label) return;
+
+            const existing = [
+                ...Object.values(window.documentationCategoryLabels),
+                ...getCustomDocumentationCategories().map(category => category.label)
+            ];
+            if (existing.some(name => name.toLocaleLowerCase() === label.toLocaleLowerCase())) {
+                alert('Kategori dengan nama tersebut sudah ada.');
+                return;
             }
 
+            const categories = getCustomDocumentationCategories();
+            const baseId = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'kategori';
+            let id = `custom-${baseId}`;
+            let suffix = 2;
+            while (window.documentationCategoryLabels[id] || categories.some(category => category.id === id)) {
+                id = `custom-${baseId}-${suffix++}`;
+            }
+            categories.push({ id, label });
+            try {
+                localStorage.setItem(customDocumentationCategoriesStorageKey, JSON.stringify(categories));
+            } catch (error) {
+                console.error('Gagal menyimpan kategori tambahan.', error);
+                alert('Kategori tidak dapat disimpan di browser ini.');
+                return;
+            }
+
+            window.documentationCategoryCounts[id] = 0;
+            window.documentationCategoryLabels[id] = label;
+            renderDocumentationCategories();
+            openDocumentationCategory(id);
+        }
+
+        async function handleDocumentationPhotoUpload(event) {
+            if (!isOwnerMode) return;
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            const category = window.documentationCategory;
+            const photos = [];
+            try {
+                for (const [index, file] of files.entries()) {
+                    if (!file.type.startsWith('image/')) {
+                        throw new Error(`${file.name} bukan file gambar.`);
+                    }
+                    const bitmap = await createImageBitmap(file);
+                    const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(bitmap.width * scale);
+                    canvas.height = Math.round(bitmap.height * scale);
+                    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                    bitmap.close();
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.82));
+                    if (!blob) throw new Error(`Gambar ${file.name} gagal diproses.`);
+                    photos.push({
+                        id: `photo-${Date.now()}-${index}`,
+                        category,
+                        name: file.name,
+                        createdAt: Date.now() + index,
+                        blob
+                    });
+                }
+
+                const database = await openDocumentationPhotosDatabase();
+                await new Promise((resolve, reject) => {
+                    const transaction = database.transaction('photos', 'readwrite');
+                    photos.forEach(photo => transaction.objectStore('photos').put(photo));
+                    transaction.oncomplete = resolve;
+                    transaction.onerror = () => reject(transaction.error || new Error('Foto gagal disimpan.'));
+                    transaction.onabort = () => reject(transaction.error || new Error('Penyimpanan foto dibatalkan.'));
+                });
+                window.documentationExtraPhotos.push(...photos.map(photo => ({
+                    ...photo,
+                    src: URL.createObjectURL(photo.blob)
+                })));
+                window.documentationCurrentPage = getVisibleDocumentationPages(category).length;
+                renderDocumentationCategories();
+                renderDocumentationPage();
+                alert(`${photos.length} foto ditambahkan. Ekspor paket lalu commit/push ke GitHub agar terlihat oleh semua pengunjung.`);
+            } catch (error) {
+                console.error('Gagal menambahkan foto dokumentasi.', error);
+                alert(`Foto tidak dapat ditambahkan: ${error.message}`);
+            } finally {
+                event.target.value = '';
+            }
+        }
+
+        function blobToDataUrl(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error || new Error('Foto gagal disiapkan untuk ekspor.'));
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        async function exportDocumentationPackage() {
+            if (!isOwnerMode) return;
+            try {
+                const packageData = {
+                    formatVersion: 1,
+                    createdAt: new Date().toISOString(),
+                    categories: getCustomDocumentationCategories(),
+                    hiddenPages: getHiddenDocumentationPages(),
+                    photos: await Promise.all(window.documentationExtraPhotos.map(async photo => ({
+                        id: photo.id,
+                        category: photo.category,
+                        name: photo.name,
+                        dataUrl: await blobToDataUrl(photo.blob)
+                    })))
+                };
+                const blob = new Blob([JSON.stringify(packageData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'ariyanto-portfolio-github-export.json';
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            } catch (error) {
+                console.error('Gagal mengekspor paket dokumentasi.', error);
+                alert('Paket dokumentasi tidak dapat diekspor.');
+            }
+        }
+
+        function getHiddenDocumentationPages() {
+            const stored = localStorage.getItem(hiddenDocumentationStorageKey);
+            if (!stored) return [];
+
+            let hiddenPages;
+            try {
+                hiddenPages = JSON.parse(stored);
+            } catch (error) {
+                alert('Daftar foto tersembunyi tidak dapat dibaca. Penyimpanan browser mungkin rusak.');
+                throw error;
+            }
+            if (!Array.isArray(hiddenPages) || hiddenPages.some(page => typeof page !== 'string')) {
+                throw new Error('Daftar foto tersembunyi memiliki format yang tidak valid.');
+            }
+            return hiddenPages;
+        }
+
+        function saveHiddenDocumentationPages(hiddenPages) {
+            try {
+                localStorage.setItem(hiddenDocumentationStorageKey, JSON.stringify(hiddenPages));
+                return true;
+            } catch (error) {
+                console.error('Gagal menyimpan daftar foto tersembunyi.', error);
+                alert('Foto tidak dapat disembunyikan karena perubahan gagal disimpan di browser ini.');
+                return false;
+            }
+        }
+
+        function getAllDocumentationPages(category) {
+            const baseCount = window.documentationBaseCategoryCounts[category] || 0;
+            const basePages = Array.from({ length: baseCount }, (_, index) => {
+                const path = `./documentation-pages/${category}/${category}-${String(index + 1).padStart(3, '0')}.jpg`;
+                return { key: path, src: path };
+            });
+            const extraPages = window.documentationExtraPhotos
+                .filter(photo => photo.category === category)
+                .sort((a, b) => a.createdAt - b.createdAt)
+                .map(photo => ({ key: `uploaded:${category}:${photo.id}`, src: photo.src }));
+            return [...basePages, ...extraPages];
+        }
+
+        function getVisibleDocumentationPages(category) {
+            const hiddenPages = new Set(getHiddenDocumentationPages());
+            return getAllDocumentationPages(category).filter(page => !hiddenPages.has(page.key));
+        }
+
+        function updateDocumentationCategoryCounts() {
+            document.querySelectorAll('[data-documentation-count]').forEach((countLabel) => {
+                const category = countLabel.dataset.documentationCount;
+                countLabel.textContent = `(${getVisibleDocumentationPages(category).length})`;
+            });
+        }
+
+        function renderDocumentationPage(direction = 1) {
+            const category = window.documentationCategory;
+            const pages = getVisibleDocumentationPages(category);
+            const total = pages.length;
+            window.documentationCurrentPage = total
+                ? Math.max(1, Math.min(total, window.documentationCurrentPage))
+                : 0;
+
+            const page = document.getElementById('documentationBookPage');
+            const emptyState = document.getElementById('documentationEmptyState');
+            const deleteButton = document.getElementById('documentationDeleteButton');
+            const restoreButton = document.getElementById('documentationRestoreButton');
             const counter = document.getElementById('documentationPageCounter');
-            if (counter) counter.textContent = `${next} / ${total}`;
             const prev = document.getElementById('documentationPrev');
             const nextButton = document.getElementById('documentationNext');
-            if (prev) prev.disabled = next === 1;
-            if (nextButton) nextButton.disabled = next === total;
+            const hiddenCount = getAllDocumentationPages(category).length - total;
+
+            if (page) {
+                page.className = 'documentation-page portfolio-page-turn' + (direction < 0 ? ' portfolio-page-turn-back' : '');
+                page.classList.toggle('hidden', total === 0);
+                if (total) {
+                    page.src = pages[window.documentationCurrentPage - 1].src;
+                    page.alt = `${window.documentationCategoryLabels[category]} ${window.documentationCurrentPage}`;
+                }
+            }
+            if (emptyState) emptyState.classList.toggle('hidden', total > 0);
+            if (deleteButton) deleteButton.classList.toggle('hidden', !isOwnerMode || total === 0);
+            if (restoreButton) restoreButton.classList.toggle('hidden', !isOwnerMode || hiddenCount === 0);
+            if (counter) counter.textContent = `${window.documentationCurrentPage} / ${total}`;
+            if (prev) prev.disabled = window.documentationCurrentPage <= 1;
+            if (nextButton) nextButton.disabled = window.documentationCurrentPage >= total;
+            updateDocumentationCategoryCounts();
+        }
+
+        function changeDocumentationPage(delta) {
+            const total = getVisibleDocumentationPages(window.documentationCategory).length;
+            const next = Math.max(1, Math.min(total, window.documentationCurrentPage + delta));
+            if (next === window.documentationCurrentPage) return;
+            window.documentationCurrentPage = next;
+            renderDocumentationPage(delta);
             playPortfolioPageSound();
         }
 
+        function hideCurrentDocumentationPage() {
+            if (!isOwnerMode) return;
+            const category = window.documentationCategory;
+            const pages = getVisibleDocumentationPages(category);
+            const currentPage = pages[window.documentationCurrentPage - 1];
+            if (!currentPage) return;
+
+            if (!window.confirm('Sembunyikan foto ini dari flipbook pada browser ini? File gambar asli tidak akan dihapus.')) return;
+            const hiddenPages = getHiddenDocumentationPages();
+            if (!hiddenPages.includes(currentPage.key) && !saveHiddenDocumentationPages([...hiddenPages, currentPage.key])) return;
+
+            window.documentationCurrentPage = Math.min(window.documentationCurrentPage, pages.length - 1);
+            renderDocumentationPage();
+        }
+
+        function restoreDocumentationCategory() {
+            if (!isOwnerMode) return;
+            const category = window.documentationCategory;
+            const hiddenPages = getHiddenDocumentationPages();
+            const categoryPrefixes = [`./documentation-pages/${category}/`, `uploaded:${category}:`];
+            const remainingHiddenPages = hiddenPages.filter(path => !categoryPrefixes.some(prefix => path.startsWith(prefix)));
+            if (!saveHiddenDocumentationPages(remainingHiddenPages)) return;
+            window.documentationCurrentPage = 1;
+            renderDocumentationPage();
+        }
+
         function openDocumentationCategory(category) {
-            if (!window.documentationCategoryCounts || !window.documentationCategoryCounts[category]) return;
+            if (!window.documentationCategoryLabels || !window.documentationCategoryLabels[category]) return;
             window.documentationCategory = category;
             window.documentationCurrentPage = 1;
 
@@ -1951,18 +2284,7 @@
                     : 'documentation-category-tab px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200';
             });
 
-            const page = document.getElementById('documentationBookPage');
-            if (page) {
-                page.className = 'documentation-page portfolio-page-turn';
-                page.src = `./documentation-pages/${category}/${category}-001.jpg`;
-                page.alt = `${window.documentationCategoryLabels[category]} 1`;
-            }
-            const counter = document.getElementById('documentationPageCounter');
-            if (counter) counter.textContent = `1 / ${window.documentationCategoryCounts[category]}`;
-            const prev = document.getElementById('documentationPrev');
-            const nextButton = document.getElementById('documentationNext');
-            if (prev) prev.disabled = true;
-            if (nextButton) nextButton.disabled = window.documentationCategoryCounts[category] === 1;
+            renderDocumentationPage();
             playPortfolioPageSound();
         }
 
